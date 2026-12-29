@@ -333,7 +333,9 @@ def speechReview_getCharacterDescription(locale, character):
 			#Allow speaking the character alone followed by a pause before the first description.
 			#This could be desirable when the user wants to quickly move through a sentence without hearing extra information.
 			currentDesc = character
-	currentDesc = currentDesc+" "+desc[CJK["descIndex"]]
+	description = desc[CJK["descIndex"]]
+	if not ("0" <= currentDesc <= "9" and currentDesc == description):
+		currentDesc = currentDesc+" "+description
 	#Free the character descriptions from the decimal and hexadecimal representation at the end of the list.
 	#This restores default behavior of the characterProcessing.getCharacterDescription function.
 	desc.remove(s)
